@@ -25,8 +25,9 @@
   in as many as you like. Close the window and everything keeps running. After an update or a restart, your layout
   comes back and each Claude picks up its conversation.
 - **Needs you.** The top of the rail lists every Claude waiting for your approval or your answer, every finished turn
-  you have not looked at yet, and every command you asked to be told about. `Ctrl Shift J` takes you to the oldest, and
-  Windows notifies you while the window is not in front.
+  you have not looked at yet, and every command you asked to be told about. Approve a command, answer a question or read
+  a plan right there, without leaving what you are doing. `Ctrl Shift J` takes you to the oldest, and Windows notifies
+  you while the window is not in front.
 - **Launch Claude** in the current folder, or with options: the model, the permission mode, the folder, an agent, or a
   conversation from Claude Code's history.
 - **Everything from the keyboard.** A command palette for every command and setting, find in a pane, keyboard
@@ -60,13 +61,13 @@ Claude Code is optional: without it, plAIglass Deck is a terminal, and Needs you
 <details>
 <summary>Installing from the zip instead</summary>
 
-Download `plaiglass-deck-0.2.0-win-x64.zip` from
+Download `plaiglass-deck-0.3.0-win-x64.zip` from
 [the latest release](https://github.com/speeddeamons/plaiglass-deck/releases/latest), then run:
 
 ```powershell
-Expand-Archive plaiglass-deck-0.2.0-win-x64.zip -DestinationPath plaiglass-deck-0.2.0-win-x64
-Get-ChildItem plaiglass-deck-0.2.0-win-x64 -Recurse | Unblock-File
-pwsh -ExecutionPolicy Bypass -File .\plaiglass-deck-0.2.0-win-x64\plaiglass-deck\install.ps1
+Expand-Archive plaiglass-deck-0.3.0-win-x64.zip -DestinationPath plaiglass-deck-0.3.0-win-x64
+Get-ChildItem plaiglass-deck-0.3.0-win-x64 -Recurse | Unblock-File
+pwsh -ExecutionPolicy Bypass -File .\plaiglass-deck-0.3.0-win-x64\plaiglass-deck\install.ps1
 ```
 
 The zip holds only the installer. Once plAIglass Deck is installed it updates itself, and you can delete the zip.
@@ -81,9 +82,10 @@ The first time, a welcome page walks you through three steps:
 
 1. **Claude Code.** It says whether it found Claude Code. If it did not, it shows Claude Code's own installer command.
 2. **The hook.** It asks whether plAIglass Deck may see what each Claude in its panes is doing. Turned on, every
-   Claude you start in plAIglass Deck gets a small hook for that session, which is what makes Needs you, the pane dots
-   and notifications work for Claude. Nothing is added to Claude Code's own settings, so a Claude you run anywhere else
-   is exactly as it was. Turn it on or off any time in Settings › Claude Code.
+   Claude you start in plAIglass Deck gets a small hook for that session, which tells Needs you and notifications what
+   each Claude is asking for and what it last said. Without it, a current Claude Code still says whether it is
+   working, waiting or finished; an older one is read off the screen. Nothing is added to Claude Code's own settings,
+   so a Claude you run anywhere else is exactly as it was. Turn it on or off any time in Settings › Claude Code.
 3. **A look.** Pick one of the six theme pairs.
 
 Then choose *Open a folder…* or *Start in your home folder*, and work.
