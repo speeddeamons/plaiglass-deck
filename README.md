@@ -61,13 +61,13 @@ Claude Code is optional: without it, plAIglass Deck is a terminal, and Needs you
 <details>
 <summary>Installing from the zip instead</summary>
 
-Download `plaiglass-deck-0.3.0-win-x64.zip` from
+Download `plaiglass-deck-0.3.1-win-x64.zip` from
 [the latest release](https://github.com/speeddeamons/plaiglass-deck/releases/latest), then run:
 
 ```powershell
-Expand-Archive plaiglass-deck-0.3.0-win-x64.zip -DestinationPath plaiglass-deck-0.3.0-win-x64
-Get-ChildItem plaiglass-deck-0.3.0-win-x64 -Recurse | Unblock-File
-pwsh -ExecutionPolicy Bypass -File .\plaiglass-deck-0.3.0-win-x64\plaiglass-deck\install.ps1
+Expand-Archive plaiglass-deck-0.3.1-win-x64.zip -DestinationPath plaiglass-deck-0.3.1-win-x64
+Get-ChildItem plaiglass-deck-0.3.1-win-x64 -Recurse | Unblock-File
+pwsh -ExecutionPolicy Bypass -File .\plaiglass-deck-0.3.1-win-x64\plaiglass-deck\install.ps1
 ```
 
 The zip holds only the installer. Once plAIglass Deck is installed it updates itself, and you can delete the zip.
@@ -170,14 +170,14 @@ each one: `'R^^^&D'` (four before a `^`). Arguments with spaces are quoted for y
 - **It looks stuck after an update.** Close it and open it again. The session comes back where it was.
 
 Some limits to know about: plAIglass Deck runs on 64-bit Windows only, and its panes run PowerShell 7. If the session
-server restarts (after an update, or when it is recovered after a crash), the shells in your panes start again. Your
-layout, folders, recent output and Claude conversations come back.
+server restarts (after an update, after you sign out of Windows, or when it is recovered after a crash), the shells in
+your panes start again. Your layout, folders, recent output and Claude conversations come back.
 
 ## Your files and privacy
 
 Everything plAIglass Deck keeps is in `%USERPROFILE%\.plaiglass-deck`, readable only by you: your settings
-(`config.json`), your shortcuts (`keybindings.json`), and each session's layout, Claude conversation ids, recent output
-and logs.
+(`config.json`), your shortcuts (`keybindings.json`), and each session's layout, window place, Claude conversation ids,
+recent output and logs.
 
 plAIglass Deck sends nothing about your work anywhere. The update check sends only the version number. It never
 changes Claude Code's settings: its hook and its skill reach only the Claudes started in its own panes, and only while
