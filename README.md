@@ -61,13 +61,13 @@ Claude Code is optional: without it, plAIglass Deck is a terminal, and Needs you
 <details>
 <summary>Installing from the zip instead</summary>
 
-Download `plaiglass-deck-0.3.4-win-x64.zip` from
+Download `plaiglass-deck-0.3.5-win-x64.zip` from
 [the latest release](https://github.com/speeddeamons/plaiglass-deck/releases/latest), then run:
 
 ```powershell
-Expand-Archive plaiglass-deck-0.3.4-win-x64.zip -DestinationPath plaiglass-deck-0.3.4-win-x64
-Get-ChildItem plaiglass-deck-0.3.4-win-x64 -Recurse | Unblock-File
-pwsh -ExecutionPolicy Bypass -File .\plaiglass-deck-0.3.4-win-x64\plaiglass-deck\install.ps1
+Expand-Archive plaiglass-deck-0.3.5-win-x64.zip -DestinationPath plaiglass-deck-0.3.5-win-x64
+Get-ChildItem plaiglass-deck-0.3.5-win-x64 -Recurse | Unblock-File
+pwsh -ExecutionPolicy Bypass -File .\plaiglass-deck-0.3.5-win-x64\plaiglass-deck\install.ps1
 ```
 
 The zip holds only the installer. Once plAIglass Deck is installed it updates itself, and you can delete the zip.
@@ -125,7 +125,7 @@ plAIglass Deck checks for a new release once a day, sending only its version num
 
 1. When a release is ready, a card in the rail says so. Nothing installs until you say so.
 2. *Restart to update…* lists what restarting stops and waits for your yes. Or choose *When idle*, which installs it once
-   nothing is at work or half written and you have left the window alone for five minutes.
+   nothing is running or half written and you have left the window alone for five minutes. *Stop waiting* takes that back.
 3. Only the release is downloaded (about 3 MB), plus a new Node.js when the release moves to one.
 4. The session restarts: your layout comes back, each Claude picks up its conversation, and the window says what
    changed.
