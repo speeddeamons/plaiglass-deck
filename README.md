@@ -61,13 +61,13 @@ Claude Code is optional: without it, plAIglass Deck is a terminal, and Needs you
 <details>
 <summary>Installing from the zip instead</summary>
 
-Download `plaiglass-deck-0.3.3-win-x64.zip` from
+Download `plaiglass-deck-0.3.4-win-x64.zip` from
 [the latest release](https://github.com/speeddeamons/plaiglass-deck/releases/latest), then run:
 
 ```powershell
-Expand-Archive plaiglass-deck-0.3.3-win-x64.zip -DestinationPath plaiglass-deck-0.3.3-win-x64
-Get-ChildItem plaiglass-deck-0.3.3-win-x64 -Recurse | Unblock-File
-pwsh -ExecutionPolicy Bypass -File .\plaiglass-deck-0.3.3-win-x64\plaiglass-deck\install.ps1
+Expand-Archive plaiglass-deck-0.3.4-win-x64.zip -DestinationPath plaiglass-deck-0.3.4-win-x64
+Get-ChildItem plaiglass-deck-0.3.4-win-x64 -Recurse | Unblock-File
+pwsh -ExecutionPolicy Bypass -File .\plaiglass-deck-0.3.4-win-x64\plaiglass-deck\install.ps1
 ```
 
 The zip holds only the installer. Once plAIglass Deck is installed it updates itself, and you can delete the zip.
@@ -81,11 +81,11 @@ Open **plAIglass Deck** from the Start menu, or type `plaiglass-deck` in a new t
 The first time, a welcome page walks you through three steps:
 
 1. **Claude Code.** It says whether it found Claude Code. If it did not, it shows Claude Code's own installer command.
-2. **The hook.** It asks whether plAIglass Deck may see what each Claude in its panes is doing. Turned on, every
-   Claude you start in plAIglass Deck gets a small hook for that session, which tells Needs you and notifications what
-   each Claude is asking for and what it last said. Without it, a current Claude Code still says whether it is
-   working, waiting or finished; an older one is read off the screen. Nothing is added to Claude Code's own settings,
-   so a Claude you run anywhere else is exactly as it was. Turn it on or off any time in Settings › Claude Code.
+2. **Read and answer each Claude from Needs you.** Turned on, every Claude you start in plAIglass Deck gets a small hook
+   for that session, which brings what it is asking for, and what it last said, to Needs you, and takes your answer
+   back. Without it, a current Claude Code still says whether it is working, waiting or finished, and you answer in its
+   pane; an older one is read off the screen. Nothing is added to Claude Code's own settings, so a Claude you run
+   anywhere else is exactly as it was. Turn it on or off any time in Settings › Claude Code.
 3. **A look.** Pick one of the six theme pairs.
 
 Then choose *Open a folder…* or *Start in your home folder*, and work.
@@ -124,8 +124,8 @@ While a Claude is working, plAIglass Deck keeps the computer awake. Settings ›
 plAIglass Deck checks for a new release once a day, sending only its version number.
 
 1. When a release is ready, a card in the rail says so. Nothing installs until you say so.
-2. *Restart to update…* lists what restarting stops and waits for your yes. Or choose *When idle*, which installs it the
-   next time no Claude is working and no command is running.
+2. *Restart to update…* lists what restarting stops and waits for your yes. Or choose *When idle*, which installs it once
+   nothing is at work or half written and you have left the window alone for five minutes.
 3. Only the release is downloaded (about 3 MB), plus a new Node.js when the release moves to one.
 4. The session restarts: your layout comes back, each Claude picks up its conversation, and the window says what
    changed.
