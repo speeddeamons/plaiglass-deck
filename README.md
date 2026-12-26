@@ -18,7 +18,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/speeddeamons/plaiglass-deck/main/screen-dark.png">
-  <img alt="plAIglass Deck with two Claude Code panes, one asking for approval to run the tests and one at work, above a PowerShell pane that has just run them; the title bar says 2 need you, and the rail at the left marks each pane's state" src="https://raw.githubusercontent.com/speeddeamons/plaiglass-deck/main/screen-light.png" width="100%">
+  <img alt="plAIglass Deck with two Claude Code panes, one asking for approval to run the tests and one at work with three subagents, above a PowerShell pane that has just run them; the title bar says 2 need you, and the rail at the left marks each pane's state" src="https://raw.githubusercontent.com/speeddeamons/plaiglass-deck/main/screen-light.png" width="100%">
 </picture>
 
 - **Panes that outlive the window.** Split PowerShell 7 panes, group them in tabs and workspaces, and start Claude Code
@@ -28,6 +28,9 @@
   you have not looked at yet, and every command you asked to be told about. Approve a command, answer a question or read
   a plan right there, without leaving what you are doing. `Ctrl Shift J` takes you to the oldest, and Windows notifies
   you while the window is not in front.
+- **Subagents by name.** The header of a Claude's pane says how many subagents it has at work, the Fleet in the rail lists
+  them by name, and a request says which one asks. Stop them all at once and let their Claudes go on, or interrupt the
+  Claudes too.
 - **Launch Claude** in the current folder, or with options: the model, the permission mode, the folder, an agent, or a
   conversation from Claude Code's history.
 - **Everything from the keyboard.** A command palette for every command and setting, find in a pane, keyboard
@@ -61,13 +64,13 @@ Claude Code is optional: without it, plAIglass Deck is a terminal, and Needs you
 <details>
 <summary>Installing from the zip instead</summary>
 
-Download `plaiglass-deck-0.3.6-win-x64.zip` from
+Download `plaiglass-deck-0.4.0-win-x64.zip` from
 [the latest release](https://github.com/speeddeamons/plaiglass-deck/releases/latest), then run:
 
 ```powershell
-Expand-Archive plaiglass-deck-0.3.6-win-x64.zip -DestinationPath plaiglass-deck-0.3.6-win-x64
-Get-ChildItem plaiglass-deck-0.3.6-win-x64 -Recurse | Unblock-File
-pwsh -ExecutionPolicy Bypass -File .\plaiglass-deck-0.3.6-win-x64\plaiglass-deck\install.ps1
+Expand-Archive plaiglass-deck-0.4.0-win-x64.zip -DestinationPath plaiglass-deck-0.4.0-win-x64
+Get-ChildItem plaiglass-deck-0.4.0-win-x64 -Recurse | Unblock-File
+pwsh -ExecutionPolicy Bypass -File .\plaiglass-deck-0.4.0-win-x64\plaiglass-deck\install.ps1
 ```
 
 The zip holds only the installer. Once plAIglass Deck is installed it updates itself, and you can delete the zip.
@@ -81,11 +84,12 @@ Open **plAIglass Deck** from the Start menu, or type `plaiglass-deck` in a new t
 The first time, a welcome page walks you through three steps:
 
 1. **Claude Code.** It says whether it found Claude Code. If it did not, it shows Claude Code's own installer command.
-2. **Read and answer each Claude from Needs you.** Turned on, every Claude you start in plAIglass Deck gets a small hook
-   for that session, which brings what it is asking for, and what it last said, to Needs you, and takes your answer
-   back. Without it, a current Claude Code still says whether it is working, waiting or finished, and you answer in its
-   pane; an older one is read off the screen. Nothing is added to Claude Code's own settings, so a Claude you run
-   anywhere else is exactly as it was. Turn it on or off any time in Settings › Claude Code.
+2. **Read and answer each Claude from Needs you.** Turned on, every Claude you start in plAIglass Deck gets a small
+   hook for that session, which brings what it is asking for, and what it last said, to Needs you, and takes your
+   answer back. Without it, a current Claude Code still says whether it is working, waiting or finished, and which
+   subagents it has at work, but not which of them asks, and you answer in its pane; an older one is read off the
+   screen. Nothing is added to Claude Code's own settings, so a Claude you run anywhere else is exactly as it was.
+   Turn it on or off any time in Settings › Claude Code.
 3. **A look.** Pick one of the six theme pairs.
 
 Then choose *Open a folder…* or *Start in your home folder*, and work.
