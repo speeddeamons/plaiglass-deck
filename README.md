@@ -26,8 +26,9 @@
   comes back and each Claude picks up its conversation.
 - **Needs you.** The top of the rail lists every Claude waiting for your approval or your answer, every finished turn
   you have not looked at yet, and every command you asked to be told about. Approve a command, answer a question or read
-  a plan right there, without leaving what you are doing. `Ctrl Shift J` takes you to the oldest, and Windows notifies
-  you while the window is not in front.
+  a plan right there, without leaving what you are doing. `Ctrl Shift J` takes you to the oldest. While the window is
+  not in front, or nobody is at the PC, Windows notifies you of what needs you, and what finishes waits there until you
+  are back.
 - **Subagents by name.** The header of a Claude's pane says how many subagents it has at work, the Fleet in the rail lists
   them by name, and a request says which one asks. Stop them all at once and let their Claudes go on, or interrupt the
   Claudes too.
@@ -64,13 +65,13 @@ Claude Code is optional: without it, plAIglass Deck is a terminal, and Needs you
 <details>
 <summary>Installing from the zip instead</summary>
 
-Download `plaiglass-deck-0.4.1-win-x64.zip` from
+Download `plaiglass-deck-0.4.2-win-x64.zip` from
 [the latest release](https://github.com/speeddeamons/plaiglass-deck/releases/latest), then run:
 
 ```powershell
-Expand-Archive plaiglass-deck-0.4.1-win-x64.zip -DestinationPath plaiglass-deck-0.4.1-win-x64
-Get-ChildItem plaiglass-deck-0.4.1-win-x64 -Recurse | Unblock-File
-pwsh -ExecutionPolicy Bypass -File .\plaiglass-deck-0.4.1-win-x64\plaiglass-deck\install.ps1
+Expand-Archive plaiglass-deck-0.4.2-win-x64.zip -DestinationPath plaiglass-deck-0.4.2-win-x64
+Get-ChildItem plaiglass-deck-0.4.2-win-x64 -Recurse | Unblock-File
+pwsh -ExecutionPolicy Bypass -File .\plaiglass-deck-0.4.2-win-x64\plaiglass-deck\install.ps1
 ```
 
 The zip holds only the installer. Once plAIglass Deck is installed it updates itself, and you can delete the zip.
@@ -121,7 +122,8 @@ Closing the window asks first and lists what it would stop: closing stops the wo
 picks up its conversation next time. *Keep running in the background* closes only the window, so everything keeps
 running. Windows notifies you when a Claude needs you, and opening plAIglass Deck again brings you back where you were.
 
-While a Claude is working, plAIglass Deck keeps the computer awake. Settings › Panes can turn that off.
+While a Claude is working, or waits for its usage limit to reset, plAIglass Deck keeps the computer awake. Settings › Panes
+can turn that off.
 
 ## Updates
 
@@ -129,7 +131,8 @@ plAIglass Deck checks for a new release once a day, sending only its version num
 
 1. When a release is ready, a card in the rail says so. Nothing installs until you say so.
 2. *Restart to update…* lists what restarting stops and waits for your yes. Or choose *When idle*, which installs it once
-   nothing is running or half written and you have left the window alone for five minutes. *Stop waiting* takes that back.
+   nothing is running or half written, you have looked at what has finished, and you have left the window alone for five
+   minutes. *Stop waiting* takes that back.
 3. Only the release is downloaded (about 3 MB), plus a new Node.js when the release moves to one.
 4. The session restarts: your layout comes back, each Claude picks up its conversation, and the window says what
    changed.
