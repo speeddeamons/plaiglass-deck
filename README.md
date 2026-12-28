@@ -29,6 +29,9 @@
   a plan right there, without leaving what you are doing. `Ctrl Shift J` takes you to the oldest. While the window is
   not in front, or nobody is at the PC, Windows notifies you of what needs you, and what finishes waits there until you
   are back.
+- **Your other Claudes too.** One that runs in Windows Terminal, VS Code or another window is in Needs you as well, once
+  it waits for you or is done, with what it asks or said last. *Open* takes you to its window, and in Windows Terminal to
+  its tab.
 - **Subagents by name.** The header of a Claude's pane says how many subagents it has at work, the Fleet in the rail lists
   them by name, and a request says which one asks. Stop them all at once and let their Claudes go on, or interrupt the
   Claudes too.
@@ -65,13 +68,13 @@ Claude Code is optional: without it, plAIglass Deck is a terminal, and Needs you
 <details>
 <summary>Installing from the zip instead</summary>
 
-Download `plaiglass-deck-0.4.4-win-x64.zip` from
+Download `plaiglass-deck-0.4.5-win-x64.zip` from
 [the latest release](https://github.com/speeddeamons/plaiglass-deck/releases/latest), then run:
 
 ```powershell
-Expand-Archive plaiglass-deck-0.4.4-win-x64.zip -DestinationPath plaiglass-deck-0.4.4-win-x64
-Get-ChildItem plaiglass-deck-0.4.4-win-x64 -Recurse | Unblock-File
-pwsh -ExecutionPolicy Bypass -File .\plaiglass-deck-0.4.4-win-x64\plaiglass-deck\install.ps1
+Expand-Archive plaiglass-deck-0.4.5-win-x64.zip -DestinationPath plaiglass-deck-0.4.5-win-x64
+Get-ChildItem plaiglass-deck-0.4.5-win-x64 -Recurse | Unblock-File
+pwsh -ExecutionPolicy Bypass -File .\plaiglass-deck-0.4.5-win-x64\plaiglass-deck\install.ps1
 ```
 
 The zip holds only the installer. Once plAIglass Deck is installed it updates itself, and you can delete the zip.
@@ -189,6 +192,10 @@ recent output and logs.
 plAIglass Deck sends nothing about your work anywhere. The update check sends only the version number. It never
 changes Claude Code's settings: its hook and its skill reach only the Claudes started in its own panes, and only while
 the hook is on.
+
+To list the Claudes you run in other windows, it looks at Claude Code's own files on your PC every ten seconds: which
+Claudes run and what each is doing and, once one waits for you or is done, the end of its conversation. It changes none
+of them and keeps nothing of them. *Claudes in other windows*, in Settings › Needs you and alerts, turns this off.
 
 ## Licence
 
