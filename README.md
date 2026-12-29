@@ -32,6 +32,10 @@
 - **Your other Claudes too.** One that runs in Windows Terminal, VS Code or another window is in Needs you as well, once
   it waits for you or is done, with what it asks or said last. *Open* takes you to its window, and in Windows Terminal to
   its tab.
+- **The Swarm.** One page for every Claude on your PC and the subagents each has started, wherever they run. Come back
+  to it, and it says who came back since you last looked, with the first line of each report, and what your Claude said
+  last and asks you. Press a line, and the whole report stands beside what that subagent was asked. `Ctrl Shift S`
+  opens it, and goes back to your panes.
 - **Subagents by name.** The header of a Claude's pane says how many subagents it has at work, the Fleet in the rail lists
   them by name, and a request says which one asks. Stop them all at once and let their Claudes go on, or interrupt the
   Claudes too.
@@ -39,6 +43,11 @@
   conversation from Claude Code's history.
 - **Everything from the keyboard.** A command palette for every command and setting, find in a pane, keyboard
   selection, clickable links and `file:line`, drag and drop, and twelve themes in six light and dark pairs.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/speeddeamons/plaiglass-deck/main/swarm-dark.png">
+  <img alt="The Swarm in the place of the panes: one Claude asks for approval to run the tests; one has finished and asks whether to merge, and its four subagents are back, each with the first line of its report; one has three subagents at work, and the Swarm says what each is doing" src="https://raw.githubusercontent.com/speeddeamons/plaiglass-deck/main/swarm-light.png" width="100%">
+</picture>
 
 <img alt="The same window in all twelve themes, each dark theme above its light pair: Graphite and Porcelain, Espresso and Cappuccino, Midnight and Paper, Neon and Xenon, Phosphor and Celadon, Cinnabar and Bone" src="https://raw.githubusercontent.com/speeddeamons/plaiglass-deck/main/themes.png" width="100%">
 
@@ -68,13 +77,13 @@ Claude Code is optional: without it, plAIglass Deck is a terminal, and Needs you
 <details>
 <summary>Installing from the zip instead</summary>
 
-Download `plaiglass-deck-0.4.6-win-x64.zip` from
+Download `plaiglass-deck-0.4.7-win-x64.zip` from
 [the latest release](https://github.com/speeddeamons/plaiglass-deck/releases/latest), then run:
 
 ```powershell
-Expand-Archive plaiglass-deck-0.4.6-win-x64.zip -DestinationPath plaiglass-deck-0.4.6-win-x64
-Get-ChildItem plaiglass-deck-0.4.6-win-x64 -Recurse | Unblock-File
-pwsh -ExecutionPolicy Bypass -File .\plaiglass-deck-0.4.6-win-x64\plaiglass-deck\install.ps1
+Expand-Archive plaiglass-deck-0.4.7-win-x64.zip -DestinationPath plaiglass-deck-0.4.7-win-x64
+Get-ChildItem plaiglass-deck-0.4.7-win-x64 -Recurse | Unblock-File
+pwsh -ExecutionPolicy Bypass -File .\plaiglass-deck-0.4.7-win-x64\plaiglass-deck\install.ps1
 ```
 
 The zip holds only the installer. Once plAIglass Deck is installed it updates itself, and you can delete the zip.
@@ -103,6 +112,7 @@ Then choose *Open a folder…* or *Start in your home folder*, and work.
 | Command palette: every command and every setting | `Ctrl Shift P` |
 | All keyboard shortcuts | `Ctrl Shift /` |
 | Go to what needs you | `Ctrl Shift J` |
+| The Swarm, and back to your panes | `Ctrl Shift S` |
 | Launch Claude here | `Ctrl Shift L` |
 | Split right · Split down | `Alt Shift +` · `Alt Shift −` |
 | Move between panes | `Alt` + arrow keys |
@@ -181,21 +191,25 @@ each one: `'R^^^&D'` (four before a `^`). Arguments with spaces are quoted for y
 
 Some limits to know about: plAIglass Deck runs on 64-bit Windows only, and its panes run PowerShell 7. If the session
 server restarts (after an update, after you sign out of Windows, or when it is recovered after a crash), the shells in
-your panes start again. Your layout, folders, recent output and Claude conversations come back.
+your panes start again. Your layout, folders, recent output and Claude conversations come back. The Swarm lists the
+Claudes that keep their files in your usual Claude Code folder: one in WSL, or one with a configuration folder of its
+own, is not in it, and one that a script runs is only once it has a subagent.
 
 ## Your files and privacy
 
 Everything plAIglass Deck keeps is in `%USERPROFILE%\.plaiglass-deck`, readable only by you: your settings
-(`config.json`), your shortcuts (`keybindings.json`), and each session's layout, window place, Claude conversation ids,
-recent output and logs.
+(`config.json`), your shortcuts (`keybindings.json`), which reports of the Swarm you have read (`swarm.json`), and each
+session's layout, window place, Claude conversation ids, recent output and logs.
 
 plAIglass Deck sends nothing about your work anywhere. The update check sends only the version number. It never
 changes Claude Code's settings: its hook and its skill reach only the Claudes started in its own panes, and only while
 the hook is on.
 
-To list the Claudes you run in other windows, it looks at Claude Code's own files on your PC every ten seconds: which
-Claudes run and what each is doing and, once one waits for you or is done, the end of its conversation. It changes none
-of them and keeps nothing of them. *Claudes in other windows*, in Settings › Needs you and alerts, turns this off.
+To list the Claudes you run and their subagents, it looks at Claude Code's own files on your PC, every ten seconds, and
+every second while the Swarm is open: which Claudes run, what each is doing and said last, and what its subagents were
+asked, do and brought back. It changes none of these files, and keeps nothing of what is in them but whose reports you
+have read, by Claude's ids for them, and when. *Claudes in other windows*, in Settings › Needs you and alerts, turns this
+off; the Swarm then looks only while it is open.
 
 ## Licence
 
