@@ -18,35 +18,44 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/speeddeamons/plaiglass-deck/main/screen-dark.png">
-  <img alt="plAIglass Deck with two Claude Code panes, one asking for approval to run the tests and one at work with three subagents, above a PowerShell pane that has just run them; the title bar says 2 need you, and the rail at the left marks each pane's state" src="https://raw.githubusercontent.com/speeddeamons/plaiglass-deck/main/screen-light.png" width="100%">
+  <img alt="plAIglass Deck with two Claude Code panes, one asking for approval to run the tests and one at work with three subagents, above a PowerShell pane that has just run them; the switch in the title bar says how many need you, and the rail at the left says it of each pane in a word, with the approval and a question to answer at its foot" src="https://raw.githubusercontent.com/speeddeamons/plaiglass-deck/main/screen-light.png" width="100%">
 </picture>
 
 - **Panes that outlive the window.** Split PowerShell 7 panes, group them in tabs and workspaces, and start Claude Code
   in as many as you like. Close the window and everything keeps running. After an update or a restart, your layout
   comes back and each Claude picks up its conversation.
-- **Needs you.** The top of the rail lists every Claude waiting for your approval or your answer, every finished turn
-  you have not looked at yet, and every command you asked to be told about. Approve a command, answer a question or read
-  a plan right there, without leaving what you are doing. `Ctrl Shift J` takes you to the oldest. While the window is
-  not in front, or nobody is at the PC, Windows notifies you of what needs you, and what finishes waits there until you
-  are back.
-- **Your other Claudes too.** One that runs in Windows Terminal, VS Code or another window is in Needs you as well, once
-  it waits for you or is done, with what it asks or said last. *Open* takes you to its window, and in Windows Terminal to
+- **Needs you.** The foot of the rail lists every Claude waiting for your approval or your answer, and under *New* every
+  finished turn you have not looked at yet and every command you asked to be told about. Approve a command, answer a
+  question or read a plan right there, without leaving what you are doing. `Ctrl Shift J` takes you to the one that has
+  waited longest. While the window is not in front, or nobody is at the PC, Windows notifies you of what needs you, and
+  what finishes waits there until you are back.
+- **Your other Claudes too.** One that runs in Windows Terminal, VS Code or another window is there as well, once it
+  waits for you or is done, with what it asks or said last. One press takes you to its window, and in Windows Terminal to
   its tab.
-- **The Swarm.** One page for every Claude on your PC and the subagents each has started, wherever they run. Come back
-  to it, and it says who came back since you last looked, with the first line of each report, and what your Claude said
-  last and asks you. Press a line, and the whole report stands beside what that subagent was asked. `Ctrl Shift S`
-  opens it, and goes back to your panes.
-- **Subagents by name.** The header of a Claude's pane says how many subagents it has at work, the Fleet in the rail lists
-  them by name, and a request says which one asks. Stop them all at once and let their Claudes go on, or interrupt the
-  Claudes too.
-- **Launch Claude** in the current folder, or with options: the model, the permission mode, the folder, an agent, or a
-  conversation from Claude Code's history.
+- **The Swarm.** One page for every Claude on your PC and the subagents each has started, wherever they run, in the
+  order you act: who needs you, answered right there; what is new, with the first line of each report and what your
+  Claude said last; who is working, and at what; and what is done. Press a line, and the whole report stands beside what
+  that subagent was asked; `Space` goes through all that is new, one after another. The switch at the top of the window
+  leads there from your panes, and has how many wait for you.
+- **The Map.** The same Claudes along the day, on the third side of that switch: each is a line, and each subagent a bar
+  from when it was started until it came back, so you see who started whom, what ran side by side and what is still
+  running. Press a bar, and what the Swarm says of it stands below; whoever needs you is answered there.
+- **Subagents by name.** The header of a Claude's pane says how many subagents it has at work and how many are new, the
+  Swarm lists them by name, and a request says which one asks. *Stop…*, at the top of the Swarm, names each Claude at
+  work: stop its subagents and let it go on, stop it with them, or stop everything.
+- **New Claude**, on top of the rail, starts one in a folder you have open or in another, or with options: the model, the
+  permission mode, an agent, or a conversation from Claude Code's history.
 - **Everything from the keyboard.** A command palette for every command and setting, find in a pane, keyboard
   selection, clickable links and `file:line`, drag and drop, and twelve themes in six light and dark pairs.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/speeddeamons/plaiglass-deck/main/swarm-dark.png">
   <img alt="The Swarm in the place of the panes: one Claude asks for approval to run the tests; one has finished and asks whether to merge, and its four subagents are back, each with the first line of its report; one has three subagents at work, and the Swarm says what each is doing" src="https://raw.githubusercontent.com/speeddeamons/plaiglass-deck/main/swarm-light.png" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/speeddeamons/plaiglass-deck/main/map-dark.png">
+  <img alt="The Map of the same Claudes along the day: each Claude is a line, and under it a bar for each subagent from its start to its end; four have come back one after another, three are still running up to the line that marks now" src="https://raw.githubusercontent.com/speeddeamons/plaiglass-deck/main/map-light.png" width="100%">
 </picture>
 
 <img alt="The same window in all twelve themes, each dark theme above its light pair: Graphite and Porcelain, Espresso and Cappuccino, Midnight and Paper, Neon and Xenon, Phosphor and Celadon, Cinnabar and Bone" src="https://raw.githubusercontent.com/speeddeamons/plaiglass-deck/main/themes.png" width="100%">
@@ -72,18 +81,20 @@ The command:
 5. **Opens the window once, hidden**, to make sure it can draw. If it cannot, the command undoes the install and says
    why.
 
-Claude Code is optional: without it, plAIglass Deck is a terminal, and Needs you lists only your commands.
+With an earlier plAIglass Deck installed, the same command updates it, and asks first if a session is running.
+
+Claude Code is optional: without it, plAIglass Deck is a terminal, and the rail's foot lists only your commands.
 
 <details>
 <summary>Installing from the zip instead</summary>
 
-Download `plaiglass-deck-0.4.7-win-x64.zip` from
+Download `plaiglass-deck-0.5.0-win-x64.zip` from
 [the latest release](https://github.com/speeddeamons/plaiglass-deck/releases/latest), then run:
 
 ```powershell
-Expand-Archive plaiglass-deck-0.4.7-win-x64.zip -DestinationPath plaiglass-deck-0.4.7-win-x64
-Get-ChildItem plaiglass-deck-0.4.7-win-x64 -Recurse | Unblock-File
-pwsh -ExecutionPolicy Bypass -File .\plaiglass-deck-0.4.7-win-x64\plaiglass-deck\install.ps1
+Expand-Archive plaiglass-deck-0.5.0-win-x64.zip -DestinationPath plaiglass-deck-0.5.0-win-x64
+Get-ChildItem plaiglass-deck-0.5.0-win-x64 -Recurse | Unblock-File
+pwsh -ExecutionPolicy Bypass -File .\plaiglass-deck-0.5.0-win-x64\plaiglass-deck\install.ps1
 ```
 
 The zip holds only the installer. Once plAIglass Deck is installed it updates itself, and you can delete the zip.
@@ -112,8 +123,8 @@ Then choose *Open a folder…* or *Start in your home folder*, and work.
 | Command palette: every command and every setting | `Ctrl Shift P` |
 | All keyboard shortcuts | `Ctrl Shift /` |
 | Go to what needs you | `Ctrl Shift J` |
-| The Swarm, and back to your panes | `Ctrl Shift S` |
-| Launch Claude here | `Ctrl Shift L` |
+| Your panes · The Swarm · The Map | `Ctrl Shift 1` · `Ctrl Shift 2` · `Ctrl Shift 3` |
+| New Claude, in the shell in front | `Ctrl Shift L` |
 | Split right · Split down | `Alt Shift +` · `Alt Shift −` |
 | Move between panes | `Alt` + arrow keys |
 | Zoom a pane | `Ctrl Shift Z` |
@@ -135,23 +146,33 @@ Closing the window asks first and lists what it would stop: closing stops the wo
 picks up its conversation next time. *Keep running in the background* closes only the window, so everything keeps
 running. Windows notifies you when a Claude needs you, and opening plAIglass Deck again brings you back where you were.
 
+A Claude that was in the middle of its work as the session ended, for this, an update, a sign-out or a power cut, comes back
+*Paused*. *Continue* in its pane, or *Continue all* at the foot of the rail, sends it "continue", as if you had typed it. Nothing
+is sent without that press, nor to one that has text of yours in its box. One that waited for its usage limit waits for it again.
+
 While a Claude is working, or waits for its usage limit to reset, plAIglass Deck keeps the computer awake. Settings › Panes
 can turn that off.
 
 ## Updates
 
-plAIglass Deck checks for a new release once a day, sending only its version number.
+plAIglass Deck asks GitHub every hour, and as a window opens, which release is the newest. It does not say which one you
+have, nor anything else about you or your work.
 
-1. When a release is ready, a card in the rail says so. Nothing installs until you say so.
-2. *Restart to update…* lists what restarting stops and waits for your yes. Or choose *When idle*, which installs it once
-   nothing is running or half written, you have looked at what has finished, and you have left the window alone for five
-   minutes. *Stop waiting* takes that back.
-3. Only the release is downloaded (about 3 MB), plus a new Node.js when the release moves to one.
+1. A new release is downloaded at once (about 3 MB), and *Update ready* at the foot of the rail says so. Nothing installs
+   until you say so.
+2. Its card says what a restart stops. *Update now* is your yes; *When they finish* installs it as soon as nothing is
+   running or half written; *Later* puts the card away for this release. *Cancel* takes back what has not begun.
+3. When the release moves to a new Node.js, that is downloaded after your yes (about 40 MB).
 4. The session restarts: your layout comes back, each Claude picks up its conversation, and the window says what
    changed.
 
-From a terminal, `plaiglass-deck update` does the same. Settings › Updates turns the daily check off, or installs every
-release when idle.
+In a terminal, `plaiglass-deck update` does the same: it says what a restart stops, asks, and stays until the new version is
+in and your window is open again. Ctrl C cancels it as long as your panes are open. A script gets one line of JSON instead,
+and gives its yes with `--yes`.
+
+Settings › Updates turns the hourly check off, and the download with
+it, or installs every release when idle: once nothing is running or half written, you have looked at what has finished,
+and you have left the window alone for five minutes.
 
 ## Uninstall
 
@@ -198,18 +219,19 @@ own, is not in it, and one that a script runs is only once it has a subagent.
 ## Your files and privacy
 
 Everything plAIglass Deck keeps is in `%USERPROFILE%\.plaiglass-deck`, readable only by you: your settings
-(`config.json`), your shortcuts (`keybindings.json`), which reports of the Swarm you have read (`swarm.json`), and each
-session's layout, window place, Claude conversation ids, recent output and logs.
+(`config.json`), your shortcuts (`keybindings.json`), what of the Swarm you have read, put away or still have to see, by
+ids and times and without a word of it (`swarm.json`), and each session's layout, window place, Claude conversation ids,
+recent output and logs.
 
-plAIglass Deck sends nothing about your work anywhere. The update check sends only the version number. It never
-changes Claude Code's settings: its hook and its skill reach only the Claudes started in its own panes, and only while
-the hook is on.
+plAIglass Deck sends nothing about your work anywhere. The update check asks which release is the newest, and does not
+say which one you have. It never changes Claude Code's settings: its hook and its skill reach only the Claudes started in
+its own panes, and only while the hook is on.
 
 To list the Claudes you run and their subagents, it looks at Claude Code's own files on your PC, every ten seconds, and
-every second while the Swarm is open: which Claudes run, what each is doing and said last, and what its subagents were
+every second while the Swarm or the Map is open: which Claudes run, what each is doing and said last, and what its subagents were
 asked, do and brought back. It changes none of these files, and keeps nothing of what is in them but whose reports you
 have read, by Claude's ids for them, and when. *Claudes in other windows*, in Settings › Needs you and alerts, turns this
-off; the Swarm then looks only while it is open.
+off; it then looks only while one of these two is open.
 
 ## Licence
 
