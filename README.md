@@ -32,16 +32,14 @@
 - **Your other Claudes too.** One that runs in Windows Terminal, VS Code or another window is there as well, once it
   waits for you or is done, with what it asks or said last. One press takes you to its window, and in Windows Terminal to
   its tab.
-- **The Swarm.** One page for every Claude on your PC and the subagents each has started, wherever they run, in the
-  order you act: who needs you, answered right there; what is new, with the first line of each report and what your
-  Claude said last; who is working, and at what; and what is done. Press a line, and the whole report stands beside what
-  that subagent was asked; `Space` goes through all that is new, one after another. The switch at the top of the window
-  leads there from your panes, and has how many wait for you.
-- **The Map.** The same Claudes along the day, on the third side of that switch: each is a line, and each subagent a bar
-  from when it was started until it came back, so you see who started whom, what ran side by side and what is still
-  running. Press a bar, and what the Swarm says of it stands below; whoever needs you is answered there.
+- **The Swarm.** Every Claude on your PC on one board, wherever it runs: a card for each, under the name of its workspace,
+  and in it the subagents it has started, as a tree. You see who needs you, and answer right there; what has come back,
+  with the first words of each report; and who is still at work. Press a Claude and you are in its pane. Press a subagent
+  and its whole report comes up, with what it was asked; `Space` goes through all that is new, one after another. Nothing
+  moves but for a reason, and what you close is gone at once. The switch at the top of the window leads there from your
+  panes, and has how many wait for you.
 - **Subagents by name.** The header of a Claude's pane says how many subagents it has at work and how many are new, the
-  Swarm lists them by name, and a request says which one asks. *Stop…*, at the top of the Swarm, names each Claude at
+  Swarm has each by its name, and a request says which one asks. *Stop…*, at the top of the Swarm, names each Claude at
   work: stop its subagents and let it go on, stop it with them, or stop everything.
 - **New Claude**, on top of the rail, starts one in a folder you have open or in another, or with options: the model, the
   permission mode, an agent, or a conversation from Claude Code's history.
@@ -50,12 +48,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/speeddeamons/plaiglass-deck/main/swarm-dark.png">
-  <img alt="The Swarm in the place of the panes: one Claude asks for approval to run the tests; one has finished and asks whether to merge, and its four subagents are back, each with the first line of its report; one has three subagents at work, and the Swarm says what each is doing" src="https://raw.githubusercontent.com/speeddeamons/plaiglass-deck/main/swarm-light.png" width="100%">
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/speeddeamons/plaiglass-deck/main/map-dark.png">
-  <img alt="The Map of the same Claudes along the day: each Claude is a line, and under it a bar for each subagent from its start to its end; four have come back one after another, three are still running up to the line that marks now" src="https://raw.githubusercontent.com/speeddeamons/plaiglass-deck/main/map-light.png" width="100%">
+  <img alt="The Swarm in the place of the panes, a board with a card for each Claude under the name of its workspace: one asks for approval to run the tests, which is answered there; one has three subagents at work; one has finished and asks whether to merge, with what its subagents brought back under it" src="https://raw.githubusercontent.com/speeddeamons/plaiglass-deck/main/swarm-light.png" width="100%">
 </picture>
 
 <img alt="The same window in all twelve themes, each dark theme above its light pair: Graphite and Porcelain, Espresso and Cappuccino, Midnight and Paper, Neon and Xenon, Phosphor and Celadon, Cinnabar and Bone" src="https://raw.githubusercontent.com/speeddeamons/plaiglass-deck/main/themes.png" width="100%">
@@ -88,13 +81,13 @@ Claude Code is optional: without it, plAIglass Deck is a terminal, and the rail'
 <details>
 <summary>Installing from the zip instead</summary>
 
-Download `plaiglass-deck-0.5.0-win-x64.zip` from
+Download `plaiglass-deck-0.6.0-win-x64.zip` from
 [the latest release](https://github.com/speeddeamons/plaiglass-deck/releases/latest), then run:
 
 ```powershell
-Expand-Archive plaiglass-deck-0.5.0-win-x64.zip -DestinationPath plaiglass-deck-0.5.0-win-x64
-Get-ChildItem plaiglass-deck-0.5.0-win-x64 -Recurse | Unblock-File
-pwsh -ExecutionPolicy Bypass -File .\plaiglass-deck-0.5.0-win-x64\plaiglass-deck\install.ps1
+Expand-Archive plaiglass-deck-0.6.0-win-x64.zip -DestinationPath plaiglass-deck-0.6.0-win-x64
+Get-ChildItem plaiglass-deck-0.6.0-win-x64 -Recurse | Unblock-File
+pwsh -ExecutionPolicy Bypass -File .\plaiglass-deck-0.6.0-win-x64\plaiglass-deck\install.ps1
 ```
 
 The zip holds only the installer. Once plAIglass Deck is installed it updates itself, and you can delete the zip.
@@ -123,7 +116,7 @@ Then choose *Open a folder…* or *Start in your home folder*, and work.
 | Command palette: every command and every setting | `Ctrl Shift P` |
 | All keyboard shortcuts | `Ctrl Shift /` |
 | Go to what needs you | `Ctrl Shift J` |
-| Your panes · The Swarm · The Map | `Ctrl Shift 1` · `Ctrl Shift 2` · `Ctrl Shift 3` |
+| Your panes · The Swarm | `Ctrl Shift 1` · `Ctrl Shift 2` |
 | New Claude, in the shell in front | `Ctrl Shift L` |
 | Split right · Split down | `Alt Shift +` · `Alt Shift −` |
 | Move between panes | `Alt` + arrow keys |
@@ -212,7 +205,7 @@ each one: `'R^^^&D'` (four before a `^`). Arguments with spaces are quoted for y
 
 Some limits to know about: plAIglass Deck runs on 64-bit Windows only, and its panes run PowerShell 7. If the session
 server restarts (after an update, after you sign out of Windows, or when it is recovered after a crash), the shells in
-your panes start again. Your layout, folders, recent output and Claude conversations come back. The Swarm lists the
+your panes start again. Your layout, folders, recent output and Claude conversations come back. The Swarm shows the
 Claudes that keep their files in your usual Claude Code folder: one in WSL, or one with a configuration folder of its
 own, is not in it, and one that a script runs is only once it has a subagent.
 
@@ -228,10 +221,10 @@ say which one you have. It never changes Claude Code's settings: its hook and it
 its own panes, and only while the hook is on.
 
 To list the Claudes you run and their subagents, it looks at Claude Code's own files on your PC, every ten seconds, and
-every second while the Swarm or the Map is open: which Claudes run, what each is doing and said last, and what its subagents were
-asked, do and brought back. It changes none of these files, and keeps nothing of what is in them but whose reports you
+every second while the Swarm is open: which Claudes run, what each is doing and said last, and what its subagents were asked, do
+and brought back. It changes none of these files, and keeps nothing of what is in them but whose reports you
 have read, by Claude's ids for them, and when. *Claudes in other windows*, in Settings › Needs you and alerts, turns this
-off; it then looks only while one of these two is open.
+off; it then looks only while the Swarm is open.
 
 ## Licence
 
