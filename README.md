@@ -81,13 +81,13 @@ Claude Code is optional: without it, plAIglass Deck is a terminal, and the rail'
 <details>
 <summary>Installing from the zip instead</summary>
 
-Download `plaiglass-deck-0.6.0-win-x64.zip` from
+Download `plaiglass-deck-0.6.1-win-x64.zip` from
 [the latest release](https://github.com/speeddeamons/plaiglass-deck/releases/latest), then run:
 
 ```powershell
-Expand-Archive plaiglass-deck-0.6.0-win-x64.zip -DestinationPath plaiglass-deck-0.6.0-win-x64
-Get-ChildItem plaiglass-deck-0.6.0-win-x64 -Recurse | Unblock-File
-pwsh -ExecutionPolicy Bypass -File .\plaiglass-deck-0.6.0-win-x64\plaiglass-deck\install.ps1
+Expand-Archive plaiglass-deck-0.6.1-win-x64.zip -DestinationPath plaiglass-deck-0.6.1-win-x64
+Get-ChildItem plaiglass-deck-0.6.1-win-x64 -Recurse | Unblock-File
+pwsh -ExecutionPolicy Bypass -File .\plaiglass-deck-0.6.1-win-x64\plaiglass-deck\install.ps1
 ```
 
 The zip holds only the installer. Once plAIglass Deck is installed it updates itself, and you can delete the zip.
@@ -124,14 +124,16 @@ Then choose *Open a folder…* or *Start in your home folder*, and work.
 | New tab · Next tab | `Ctrl Shift T` · `Ctrl Tab` |
 | New workspace | `Ctrl Shift N` |
 | Find in a pane | `Ctrl Shift F` |
-| Copy · Paste | `Ctrl Shift C` · `Ctrl Shift V` |
+| Copy · Paste | `Ctrl Shift C` · `Ctrl V` or `Ctrl Shift V` |
 | Close a pane | `Ctrl Shift W` |
 | Settings | `Ctrl ,` |
 
-`Ctrl` or `Alt` with a letter always goes to the program in the pane, because Claude Code and PowerShell use many of
-those keys. That is why plAIglass Deck's own shortcuts add `Shift`. The one exception is `Ctrl C` while text is
-selected, which copies it. You can change any shortcut in Settings › Keyboard. Right-click a pane, a tab or a row of
-the rail for its menu.
+`Ctrl` or `Alt` with a letter goes to the program in the pane, because Claude Code and PowerShell use many of those
+keys. That is why plAIglass Deck's own shortcuts add `Shift`. There are two exceptions: `Ctrl C` copies while text is
+selected, and `Ctrl V` pastes: text into any program, a picture into Claude Code, and of files you copied in Explorer
+their paths. `Ctrl Shift V` always pastes the text, or the paths. Settings › Keyboard turns either exception off, for a
+program that needs the key, such as Vim, and changes any shortcut. Right-click a pane, a tab or a row of the rail for its
+menu.
 
 ## Closing the window
 
@@ -214,7 +216,8 @@ own, is not in it, and one that a script runs is only once it has a subagent.
 Everything plAIglass Deck keeps is in `%USERPROFILE%\.plaiglass-deck`, readable only by you: your settings
 (`config.json`), your shortcuts (`keybindings.json`), what of the Swarm you have read, put away or still have to see, by
 ids and times and without a word of it (`swarm.json`), and each session's layout, window place, Claude conversation ids,
-recent output and logs.
+recent output and logs. A picture that you paste into Claude Code is kept there too, in `pasted`:
+those older than a week are deleted as you paste the next one, or as a session starts, and all of them as you uninstall.
 
 plAIglass Deck sends nothing about your work anywhere. The update check asks which release is the newest, and does not
 say which one you have. It never changes Claude Code's settings: its hook and its skill reach only the Claudes started in
